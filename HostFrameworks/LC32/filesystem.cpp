@@ -175,14 +175,20 @@ bool LC32Filesystem::pathLeftToRight(vector<string> leftVec, vector<string> righ
     return true;
 }
 
-bool LC32Filesystem::pathGuestToHost(const char *input, char *output) {
+bool LC32Filesystem::pathHostToGuest(const char *input, char *output) {
     if(input == nullptr || output == nullptr) {
         errno = EFAULT;
         return false;
     }
-    if(input[0] == '\0') {
-        errno = ENOENT;
-        return false;
+    if(pathLeftToRight(hostmpVec, guestmpVec, input, output)) {
+        return true;
+    }
+    if(strncmp(input, "/private/", 9) == 0) {
+        return pathLeftToRight(hostmpVec, guestmpVec, input + 8, output);
+    }
+    return false;
+}
+
     }
     // FIXME: resolving guest symlink (eg /tmp -> /private/var/tmp -> (host)/tmp)
     char normalizedPath[PATH_MAX];
