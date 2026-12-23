@@ -99,7 +99,7 @@ jobs:
         key: ${{ steps.ramdisk-cache.outputs.cache-primary-key }}
 
     - name: Build IPA
-      run: gmake package
+      run: gmake package LC32_DEBUG_LOGS=1
 
     - name: Read build metadata
       id: metadata
